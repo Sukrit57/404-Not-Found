@@ -41,6 +41,7 @@ export function analyzeURL(url: string): URLStructuralAnalysis {
 
   try {
     const urlObj = new URL(url.startsWith('http') ? url : `https://${url}`);
+    const hostname = urlObj.hostname;
     const parts = hostname.split('.');
     domain = hostname;
     tld = '.' + (parts[parts.length - 1] || '');
@@ -52,8 +53,6 @@ export function analyzeURL(url: string): URLStructuralAnalysis {
   } catch {
     domain = url;
   }
-
-  const hostname = domain;
 
   if (hasIPAddress) {
     factors.push('Domain is an IP address — unusual for legitimate services');
