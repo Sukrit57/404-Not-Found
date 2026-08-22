@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* NEXA — Global canvas                                                */
+/* Deep-space fintech backdrop that all glass surfaces sit on top of.  */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    @apply antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-base-950 font-sans text-slate-200;
+    /* Layered ambient light: two soft radial orbs + subtle grid. */
+    background-image:
+      radial-gradient(ellipse 60% 45% at 12% -5%, rgba(34, 211, 238, 0.09), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 88% 8%, rgba(139, 92, 246, 0.1), transparent 60%),
+      linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+    background-size: auto, auto, 44px 44px, 44px 44px;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-nexa-cyan/30 text-white;
+  }
+
+  /* Slim, theme-matched scrollbars. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: rgba(148, 163, 184, 0.25);
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  /* Numeric alignment for balances / stats — keeps digits from jittering. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Gradient headline text. */
+  .text-gradient-nexa {
+    @apply bg-gradient-to-r from-nexa-cyan via-nexa-sky to-nexa-violet bg-clip-text text-transparent;
+  }
+}
